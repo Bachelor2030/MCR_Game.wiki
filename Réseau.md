@@ -1,6 +1,6 @@
 # Structure générale
 Client : stateless\
-Serveur : stateful.\
+Serveur : stateful
 
 A chaque modification de l'état du jeu, ce dernier est envoyé sous forme de fichier JSON aux clients (les deux joueurs). Le serveur est composée d'en tout cas 4 threads :
 
