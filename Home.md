@@ -2,7 +2,7 @@
 Le concept de ce jeu est fortement inspiré de Krosmaga, un jeu vidéo mêlant tower defense et jeu de cartes à collectionner virtuel développé par Ankama Games. 
 Il a été réalisé en suivant le modèle Commande.
 
-## Receptors
+## Player
 Un joueur possède : 
 - un nom
 - des points de vie
