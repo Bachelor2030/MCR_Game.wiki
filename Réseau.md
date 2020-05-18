@@ -16,4 +16,51 @@ Il y aura donc un serveur, crée par un des deux joueurs, qui gère toute la log
 _a définir_
 
 # Représentation JSON du jeu
-_a définir_
+- Init game: [once]
+	- \# de lignes
+	- longueur d'une ligne
+	- [Player specific] Add x shown cards to hands [Card, Card...]
+	- [Player specific] Your turn (Bool)
+	- [Player specific] Player name / enemy name
+
+- Update: [whenever there is something new]
+	- Creature: Create at line x pos y [Creature]
+	- Creature: Move at line x pos y, z steps
+	- Creature: Change x HP (still alive)
+	- Creature: Change x armor
+	- Creature: Change x AP
+	- Creature: Change x MP
+	- Creature: Change x Damage
+	- Creature: Put to sleep
+	- Creature: Stop sleeping
+	- Creature: Die
+	- Player: Change card at pos x
+	- Player: Add card [Card]
+	- Trap: New Trap at line x pos y [Trap]
+	- Dofus: Line x, Enemy (Bool), reveal
+	- Dofus: Line x, Enemy (Bool), remove x health
+
+- Objects representation:
+	- [Card]:
+		- Card sprite
+		- AP Cost
+		- Description
+		- Either:
+			- Creature card
+				- HP
+				- MP
+				- Damage
+			- Trap card
+			- Spell card
+	- [Creature]:
+		- Sprite name
+		- HP
+		- Armor
+		- MP
+		- Damage
+		- Sleeping?
+	- [Trap]:
+		- Sprite
+	- [Dofus]
+		- Hidden (Bool)
+		- HP
