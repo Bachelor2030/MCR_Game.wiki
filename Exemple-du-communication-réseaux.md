@@ -1,0 +1,63 @@
+- Server opens and listens for connecting players
+- Player1 opens the connexion to the server, server then waits for handshake
+- Player1 -> Server: `{"type" : "Hello server", "playername" : "Caillou"}` // can add cards, image paths, etc...
+- Server -> Player1: `{"type" : "Waiting for other player"}`
+Player2 opens the connexion to the server, server then waits for handshake
+- Player2 -> Server: `{"type" : "Hello server", "playername" : "Thanos"}`
+- Server -> Player2: ```{
+    "type":"init",
+    "init":{
+        "lines":5,
+        "linelength":8,
+        "enemyname":"Thanos",
+        "yourturn":0,
+        "cards":[
+            {
+                "id":1,
+                "name":"Pier",
+                "type":"Creature",
+                "cost":4,
+                "card commands":[
+                    "KnockOut"
+                ],
+                "creature":{
+                    "name":"Pier",
+                    "img":"link to the image",
+                    "life":6,
+                    "steps":3,
+                    "attack":4
+                }
+            }
+        ]
+    }
+}```
+- Server -> Player1: ```{
+  "type":"init",
+  "init":{
+    "lines":5,
+    "linelength":8,
+    "enemyname":"Caillou",
+    "yourturn":1,
+    "cards":[
+      {
+        "id":2,
+        "name":"Sebas-chan",
+        "type":"Creature",
+        "cost":9,
+        "card commands":[],
+        "creature":{
+          "name":"Sebas-chan",
+          "img":"link to the image",
+          "life":4,
+          "steps":2,
+          "attack":2
+        }
+      }
+    ]
+  }
+}```
+- Player2 listens for a server message
+- Server listens for a Player1 message
+- Player2 -> Server : ```{"type" : "play", "cardid" : 1}``` // no answer, how to detect?
+- Player1 -> Server : ```{"type" : "play", "cardid" : 2}```
+- Server -> Player1 : ```{"type" : "update", ... // to define more}```
