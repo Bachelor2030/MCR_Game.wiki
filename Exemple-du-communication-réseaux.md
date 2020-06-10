@@ -10,7 +10,7 @@ Player2 opens the connexion to the server, server then waits for handshake
         "lines":5,
         "linelength":8,
         "enemyname":"Thanos",
-        "yourturn":0,
+        "turn":"Wait turn",
         "cards":[
             {
                 "id":1,
@@ -37,7 +37,7 @@ Player2 opens the connexion to the server, server then waits for handshake
     "lines":5,
     "linelength":8,
     "enemyname":"Caillou",
-    "yourturn":1,
+    "turn":"Your turn",
     "cards":[
       {
         "id":2,
