@@ -61,3 +61,41 @@ Player2 opens the connexion to the server, server then waits for handshake
 - Player2 -> Server : ```{"type" : "play", "cardid" : 1}``` // no answer, how to detect?
 - Player1 -> Server : ```{"type" : "play", "cardid" : 2}```
 - Server -> Player1 : ```{"type" : "update", ... // to define more}```
+
+## Commandes
+Pour passer les commandes executées (ou a excecuter) nous les passerons sous la forme suivante :
+``` 
+{
+  "type" : "Command <command name>"
+  "player" : "<player name>",
+  "position" : "<position (from/to)>"
+}
+```
+
+Exemple : 
+- Tuer une creature
+``` 
+{
+  "type" : "Command Kill"
+  "player" : "Caillou",
+  "position" : {
+    "line" : 1,
+    "spot" : 3
+  }
+}
+```
+- Avancer une creature
+``` 
+{
+  "type" : "Command Advance_creature"
+  "player" : "Caillou",
+  "positionFrom" : {
+    "line" : 3,
+    "spot" : 1
+  },
+  "positionTo" : {
+    "line" : 3,
+    "spot" : 3
+  }
+}
+```
