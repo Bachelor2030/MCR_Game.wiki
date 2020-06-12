@@ -66,7 +66,7 @@ Player2 opens the connexion to the server, server then waits for handshake
 Pour passer les commandes executées (ou a excecuter) nous les passerons sous la forme suivante :
 ``` 
 {
-  "type" : "Command <command name>"
+  "type" : "<command name>"
   "player" : "<player name>",
   "position" : "<position (from/to)>"
 }
@@ -76,7 +76,7 @@ Exemple :
 - Tuer une creature
 ``` 
 {
-  "type" : "Command Kill"
+  "type" : "Kill"
   "player" : "Caillou",
   "position" : {
     "line" : 1,
@@ -87,7 +87,7 @@ Exemple :
 - Avancer une creature
 ``` 
 {
-  "type" : "Command Advance_creature"
+  "type" : "Advance_creature"
   "player" : "Caillou",
   "positionFrom" : {
     "line" : 3,
