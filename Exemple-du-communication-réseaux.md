@@ -62,6 +62,55 @@ Player2 opens the connexion to the server, server then waits for handshake
 - Player1 -> Server : ```{"type" : "play", "cardid" : 2}```
 - Server -> Player1 : ```{"type" : "update", ... // to define more}```
 
+## GUS
+Communication player -> server:
+{
+    "type": <type of communication>
+}
+
+Communications :
+    init game :
+    {
+        "type": "init",
+        "init": [
+                    "lines": <nb lines>,
+                    "linelength": <length of a line>,
+                    "ennemyname": <name of other player>,
+                    "turn": <Wait turn/Your turn>,
+                    "cards": [
+                                "id": <id card>,
+                                "name": <card name>,
+                                "type": <card type>,
+                                "cost": <card cost>,
+                                "card commands": [<array of commands>]
+                                "creature":[
+                                                "name": <creature name>,
+                                                "img": <creature picture>,
+                                                "life": <health points>,
+                                                "steps": <creature possible steps>,
+                                                "attack": <attack points>
+                                           ]
+                             ]
+                ]
+    }
+
+    update game :
+    {
+        "type": "update",
+        "moves": [
+                    "create": ["line": <line x>, "pos": <pos y>, "creature":[
+                                                                                "name": <creature name>,
+                                                                                "img": <creature picture>,
+                                                                                "life": <health points>,
+                                                                                "steps": <creature possible steps>,
+                                                                                "attack": <attack points>
+                                                                            ]],
+                    "move": ["line": <line x>, "pos": <pos y>],
+                    
+                 ]
+    }
+
+
 ## Commandes
 Pour passer les commandes executées (ou a excecuter) nous les passerons sous la forme suivante :
 ``` 
