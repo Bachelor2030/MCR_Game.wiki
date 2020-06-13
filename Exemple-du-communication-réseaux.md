@@ -62,7 +62,7 @@ Player2 opens the connexion to the server, server then waits for handshake
 - Player1 -> Server : ```{"type" : "play", "cardid" : 2}```
 - Server -> Player1 : ```{"type" : "update", ... // to define more}```
 
-## GUS
+## Gus
 Communication player -> server:
 {
     "type": <type of communication>
